@@ -10,20 +10,17 @@
 /**
  * Class: OpenLayers.Layer.Argenmap
  * This layer allows accessing IGN Argenmap tiles.
- * 
- * By default the layer named 'capabaseargenmap'
- *    published at http://wms.ign.gob.ar/geoserver/gwc/services/tms tileset is used.
+ *
+ * By default the GeoWebCache layer named 'capabaseargenmap'
+ *    published at https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0 is used.
  *    If you wish to use
  *    a different layer instead, you need to provide a different
- *    URL to the constructor. Here's an example for using capabasesigign:
- * 
+ *    URL to the constructor. Here's an example for using the grey base map
+ *    (mapabase_gris):
+ *
  * (code)
- *     new OpenLayers.Layer.Argenmap("Vectores IGN", 
- *       ["http://cg.aws.af.cm/tms/capabasesigign/${z}/${x}/${y}.png",
- *        "http://mapaabierto.aws.af.cm/tms/capabasesigign/${z}/${x}/${y}.png",
- *        "http://robomap-cgastrell.rhcloud.com/tms/capabasesigign/${z}/${x}/${y}.png",
- *        "http://sig.ign.gob.ar/tms/capabasesigign/${z}/${x}/${y}.png"          
- *     ]); 
+ *     new OpenLayers.Layer.Argenmap("Mapa base gris IGN",
+ *       "https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/mapabase_gris@EPSG:3857@png/${z}/${x}/${y}.png");
  * (end)
  *
  * Inherits from:
@@ -40,28 +37,16 @@ OpenLayers.Layer.Argenmap = OpenLayers.Class(OpenLayers.Layer.XYZ, {
 
     /**
      * {String} The tileset URL scheme. Defaults to
-     * [
-        'http://igntiles1.ap01.aws.af.cm/tms/capabaseargenmap/${z}/${x}/${y}.png',        
-        'http://mapaabierto.aws.af.cm/tms/capabaseargenmap/${z}/${x}/${y}.png',
-        'http://igntiles2.eu01.aws.af.cm/tms/capabaseargenmap/${z}/${x}/${y}.png'
-     * ]
-     * (the official Argenmap tileset) if the second argument to the constructor
-     * is null or undefined. To use another tileset you can have something
-     * like this:
+     *     'https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/capabaseargenmap@EPSG:3857@png/${z}/${x}/${y}.png'
+     * (the official Argenmap tileset served from the IGN GeoServer
+     * GeoWebCache) if the second argument to the constructor is null or
+     * undefined. To use another tileset you can have something like this:
      * (code)
-     *     new OpenLayers.Layer.Argenmap("Vectores IGN", 
-     *       ["http://cg.aws.af.cm/tms/capabasesigign/${z}/${x}/${y}.png",
-     *        "http://mapaabierto.aws.af.cm/tms/capabasesigign/${z}/${x}/${y}.png",
-     *        "http://robomap-cgastrell.rhcloud.com/tms/capabasesigign/${z}/${x}/${y}.png",
-     *        "http://sig.ign.gob.ar/tms/capabasesigign/${z}/${x}/${y}.png"          
-     *     ]); 
+     *     new OpenLayers.Layer.Argenmap("Mapa base gris IGN",
+     *       "https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/mapabase_gris@EPSG:3857@png/${z}/${x}/${y}.png");
      * (end)
      */
-    url: [
-        'http://igntiles1.ap01.aws.af.cm/tms/capabaseargenmap/${z}/${x}/${y}.png',        
-        'http://mapaabierto.aws.af.cm/tms/capabaseargenmap/${z}/${x}/${y}.png',
-        'http://igntiles2.eu01.aws.af.cm/tms/capabaseargenmap/${z}/${x}/${y}.png'
-    ],
+    url: 'https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/capabaseargenmap@EPSG:3857@png/${z}/${x}/${y}.png',
 
     /**
      * Property: attribution
